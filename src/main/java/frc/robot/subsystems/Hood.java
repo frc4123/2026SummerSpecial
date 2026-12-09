@@ -100,9 +100,6 @@ public class Hood extends SubsystemBase{
         hoodMotor.setControl(motionMagic.withPosition(desiredAngle));
     }
 
-    public void setFixedAngle(){
-        hoodMotor.setControl(motionMagic.withPosition(HoodConstants.FIXED_HOOD_ANGLE));
-    }
     public StatusSignal<Angle> getHoodAngle(){
         return hoodMotor.getPosition();
     }

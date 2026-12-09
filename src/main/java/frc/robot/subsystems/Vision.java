@@ -24,11 +24,9 @@ import frc.robot.utils.Field;
 public class Vision extends SubsystemBase {
 
     // DON'T FORGET TO UPDATE THE NAME OF THE CAMERAS IN THE CONSTRUCTOR BELOW.
-
-        private static final String FRONT_LIMELIGHT_NAME = "limelight-front";
-    // private static final String LEFT_LIMELIGHT_NAME = "limelight-left";
-        private static final String RIGHT_LIMELIGHT_NAME = "limelight-right";
-
+    private static final String FRONT_LIMELIGHT = "limelight-front";
+    // private static final String LEFT_LIMELIGHT= "limelight-left";
+    private static final String RIGHT_LIMELIGHT = "limelight-right";
     /**
      * MegaTag2 filtering + std devs. The library rejects bad estimates and
      * fills in est.stdDevs for us. Starts from Limelight's (untuned) defaults:
@@ -44,22 +42,32 @@ public class Vision extends SubsystemBase {
     // Constructor order is: name, forward, left, up (meters), roll, pitch, yaw (degrees)
 
     private final Limelight frontLimelight = new Limelight(
-        FRONT_LIMELIGHT_NAME,
-        VisionConstants.FRONT_LIMELIGHT_X, VisionConstants.FRONT_LIMELIGHT_Y, VisionConstants.FRONT_LIMELIGHT_Z,
-        VisionConstants.FRONT_LIMELIGHT_ROLL, VisionConstants.FRONT_LIMELIGHT_PITCH, VisionConstants.FRONT_LIMELIGHT_YAW
-    ).withPoseEstimateConfig_MT2(mt2Config());
+        FRONT_LIMELIGHT, 
+        VisionConstants.FRONT_LIMELIGHT_X,
+        VisionConstants.FRONT_LIMELIGHT_Y,
+        VisionConstants.FRONT_LIMELIGHT_Z,
+        VisionConstants.FRONT_LIMELIGHT_ROLL,
+        VisionConstants.FRONT_LIMELIGHT_PITCH,
+        VisionConstants.FRONT_LIMELIGHT_YAW).withPoseEstimateConfig_MT2(mt2Config());
+    
  
     // private final Limelight leftLimelight = new Limelight(
-    //     LEFT_LIMELIGHT_NAME,
-    //     VisionConstants.LEFT_LIMELIGHT_X, VisionConstants.LEFT_LIMELIGHT_Y, VisionConstants.LEFT_LIMELIGHT_Z,
-    //     VisionConstants.LEFT_LIMELIGHT_ROLL, VisionConstants.LEFT_LIMELIGHT_PITCH, VisionConstants.LEFT_LIMELIGHT_YAW
-    // ).withPoseEstimateConfig_MT2(mt2Config());
+    //     LEFT_LIMELIGHT,
+    //     VisionConstants.LEFT_LIMELIGHT_X,
+    //     VisionConstants.LEFT_LIMELIGHT_Y,
+    //     VisionConstants.LEFT_LIMELIGHT_Z,
+    //     VisionConstants.LEFT_LIMELIGHT_ROLL,
+    //     VisionConstants.LEFT_LIMELIGHT_PITCH,
+    //     VisionConstants.LEFT_LIMELIGHT_YAW).withPoseEstimateConfig_MT2(mt2Config());
  
     private final Limelight rightLimelight = new Limelight(
-        RIGHT_LIMELIGHT_NAME,
-        VisionConstants.RIGHT_LIMELIGHT_X, VisionConstants.RIGHT_LIMELIGHT_Y, VisionConstants.RIGHT_LIMELIGHT_Z,
-        VisionConstants.RIGHT_LIMELIGHT_ROLL, VisionConstants.RIGHT_LIMELIGHT_PITCH, VisionConstants.RIGHT_LIMELIGHT_YAW
-    ).withPoseEstimateConfig_MT2(mt2Config());
+        RIGHT_LIMELIGHT,
+        VisionConstants.RIGHT_LIMELIGHT_X,
+        VisionConstants.RIGHT_LIMELIGHT_Y,
+        VisionConstants.RIGHT_LIMELIGHT_Z,
+        VisionConstants.RIGHT_LIMELIGHT_ROLL,
+        VisionConstants.RIGHT_LIMELIGHT_PITCH,
+        VisionConstants.RIGHT_LIMELIGHT_YAW).withPoseEstimateConfig_MT2(mt2Config());
 
     private final Limelight[] limelights = {frontLimelight,rightLimelight};
 
@@ -173,11 +181,12 @@ public class Vision extends SubsystemBase {
         double yawRateDegPerSec = Math.toDegrees(state.Velocity.omega);
 
         // Publish heading BEFORE reading MegaTag2. One call updates every camera.
-        Limelight.setSharedRobotOrientation(yawDeg, yawRateDegPerSec, 0, 0, 0, 0);
-
+        
         for (Limelight ll : limelights) {
             //    Every estimate since last loop that passed the MT2 config filters.
+            Limelight.setSharedRobotOrientation(yawDeg, yawRateDegPerSec, 0, 0, 0, 0);
             PoseEstimate[] estimates = ll.readAcceptedPoseEstimates(PoseEstimateType.MT2_WPIBLUE);
+            
 
             for (PoseEstimate est : estimates) {
                 swerve.addVisionMeasurement(est.pose, est.timestampSeconds, est.stdDevs);

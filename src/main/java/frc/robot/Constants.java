@@ -348,9 +348,9 @@ public class Constants {
         public static final double frontY = Units.inchesToMeters(-9.5); // -9 //-9.498
         public static final double frontZ = Units.inchesToMeters(10); //10// 7.02 //10
 
-        public static final double frontRoll = Math.toRadians(0);
-        public static final double frontPitch = Math.toRadians(0); // negative pitch is up according to 25 code
-        public static final double frontYaw = Math.toRadians(0);
+        public static final double frontRoll = 0;
+        public static final double frontPitch = 0; // negative pitch is up according to 25 code
+        public static final double frontYaw = 0;
 
         public static  Matrix<N3, N1> QUESTNAV_STD_DEVS = VecBuilder.fill(1.6, 1.6, 3.2);
         public static final double questUpdate = 10.00; //30
@@ -366,27 +366,27 @@ public class Constants {
         public static final double LEFT_LIMELIGHT_Y = 0;
         public static final double LEFT_LIMELIGHT_Z = 0;
 
-        public static final double LEFT_LIMELIGHT_ROLL = Math.toRadians(0);
-        public static final double LEFT_LIMELIGHT_PITCH = Math.toRadians(0);
-        public static final double LEFT_LIMELIGHT_YAW = Math.toRadians(0);
+        public static final double LEFT_LIMELIGHT_ROLL = 0;
+        public static final double LEFT_LIMELIGHT_PITCH = 0;
+        public static final double LEFT_LIMELIGHT_YAW = 0;
 
         // Front Facing Limelight
         public static final double FRONT_LIMELIGHT_X = Units.inchesToMeters(10.488304);
         public static final double FRONT_LIMELIGHT_Y = Units.inchesToMeters(-7.852350);
         public static final double FRONT_LIMELIGHT_Z = Units.inchesToMeters(12.779227);
 
-        public static final double FRONT_LIMELIGHT_ROLL = Math.toRadians(0);
-        public static final double FRONT_LIMELIGHT_PITCH = Math.toRadians(25);
-        public static final double FRONT_LIMELIGHT_YAW = Math.toRadians(0);
+        public static final double FRONT_LIMELIGHT_ROLL = 0;
+        public static final double FRONT_LIMELIGHT_PITCH = 25;
+        public static final double FRONT_LIMELIGHT_YAW = 0;
 
         // Right Facing Limelight
         public static final double RIGHT_LIMELIGHT_X = 0.255;
         public static final double RIGHT_LIMELIGHT_Y = 0.156;
         public static final double RIGHT_LIMELIGHT_Z = 0.253;
 
-        public static final double RIGHT_LIMELIGHT_ROLL =  Math.toRadians(0);
-        public static final double RIGHT_LIMELIGHT_PITCH =  Math.toRadians(30);
-        public static final double RIGHT_LIMELIGHT_YAW = Math.toRadians(-4.32875);
+        public static final double RIGHT_LIMELIGHT_ROLL =  0;
+        public static final double RIGHT_LIMELIGHT_PITCH =  30;
+        public static final double RIGHT_LIMELIGHT_YAW = -4.32875;
 
         
 
